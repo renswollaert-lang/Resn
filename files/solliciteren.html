@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kandidaatstelling – NWSV Helix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lato', sans-serif; color: #333; background: #fff; }
+    a { text-decoration: none; }
+
+    /* TOPBAR */
+    .topbar { background: #1a3a5c; color: rgba(255,255,255,.7); font-size: .72rem; padding: 5px 0; }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; }
+    .topbar a { color: rgba(255,255,255,.6); }
+
+    /* HEADER */
+    .site-header { background: #fff; border-bottom: 1px solid #e5e5e5; box-shadow: 0 1px 8px rgba(0,0,0,.07); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-circle { width: 52px; height: 52px; border-radius: 50%; background: #003d7a; display: flex; align-items: center; justify-content: center; }
+    .logo-circle svg { width: 30px; height: 44px; }
+    .logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+    .logo-nwsv { font-style: italic; font-size: .62rem; color: #555; }
+    .logo-helix { font-family: 'Dancing Script', cursive; font-size: 1.7rem; font-weight: 700; color: #003d7a; }
+    .back-nav { font-size: .83rem; font-weight: 700; color: #003d7a; }
+    .back-nav:hover { color: #00c2e0; }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, #003d7a, #00526e); color: #fff; padding: 52px 0 44px; }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 8px; }
+    .page-hero p { opacity: .8; font-size: 1rem; }
+    .breadcrumb { font-size: .78rem; opacity: .65; margin-bottom: 16px; }
+    .breadcrumb a { color: rgba(255,255,255,.75); }
+    .breadcrumb a:hover { color: #fff; }
+
+    /* CONTENT */
+    .page-body { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* NORMALE INFO SECTIE (geloofwaardigheid) */
+    .info-intro { max-width: 740px; margin-bottom: 44px; }
+    .info-intro h2 { font-size: 1.45rem; font-weight: 900; color: #003d7a; margin-bottom: 14px; border-bottom: 3px solid #00c2e0; display: inline-block; padding-bottom: 6px; }
+    .info-intro p { font-size: .95rem; color: #555; line-height: 1.7; margin-bottom: 12px; }
+
+    .voordelen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+    .voordeel { background: #f5f8fb; border: 1px solid #e0e6ed; border-radius: 8px; padding: 24px 20px; }
+    .voordeel .ic { font-size: 1.8rem; margin-bottom: 10px; }
+    .voordeel h3 { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+    .voordeel p { font-size: .83rem; color: #666; margin: 0; line-height: 1.55; }
+
+    /* ══════════════════════════════════════
+       DE GEHEIME BOODSCHAP + FOTO'S
+       Ziet eruit als normale pagina-content,
+       maar dit is de eigenlijke boodschap
+    ══════════════════════════════════════ */
+    .kandidaten-sectie { margin-bottom: 52px; }
+    .kandidaten-sectie h2 { font-size: 1.45rem; font-weight: 900; color: #003d7a; margin-bottom: 6px; border-bottom: 3px solid #00c2e0; display: inline-block; padding-bottom: 6px; }
+    .kandidaten-sectie .sub { font-size: .9rem; color: #888; margin-bottom: 28px; margin-top: 4px; }
+
+    /* De boodschap card */
+    .boodschap {
+      background: linear-gradient(135deg, #001529, #003d7a);
+      border-radius: 12px; padding: 32px 36px;
+      color: #fff; margin-bottom: 32px;
+      border-left: 5px solid #00c2e0;
+      position: relative;
+    }
+    .boodschap .label {
+      font-size: .65rem; font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase; color: #00c2e0; display: block; margin-bottom: 12px;
+    }
+    .boodschap blockquote {
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 900;
+      line-height: 1.25; color: #fff; margin-bottom: 10px;
+    }
+    .boodschap .auteur { opacity: .6; font-size: .88rem; }
+
+    /* Foto grid */
+    .foto-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .foto-card {
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid #e0e6ed;
+      box-shadow: 0 3px 14px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+      background: #fff;
+    }
+    .foto-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,61,122,.14); }
+    .foto-card img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
+    .foto-card.wide { grid-column: span 2; display: flex; }
+    .foto-card.wide img { width: 220px; flex-shrink: 0; height: auto; object-fit: cover; object-position: top; }
+    .fc-body { padding: 14px 16px; }
+    .fc-body .rol { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #00c2e0; display: block; margin-bottom: 5px; }
+    .fc-body h3 { font-size: .9rem; font-weight: 700; margin-bottom: 5px; color: #1c2c3c; }
+    .fc-body p { font-size: .8rem; color: #666; margin: 0; line-height: 1.45; }
+
+    /* NORMALE info eronder */
+    .normaal { max-width: 740px; margin-top: 52px; border-top: 1px solid #e0e6ed; padding-top: 40px; }
+    .normaal h2 { font-size: 1.2rem; font-weight: 900; color: #003d7a; margin-bottom: 12px; }
+    .normaal p { font-size: .92rem; color: #555; line-height: 1.7; margin-bottom: 12px; }
+    .normaal a { color: #003d7a; font-weight: 700; }
+
+    /* FOOTER */
+    .site-footer { background: #0d1e2e; padding: 24px; text-align: center; color: rgba(255,255,255,.35); font-size: .78rem; }
+
+    @media (max-width: 900px) {
+      .voordelen { grid-template-columns: 1fr 1fr; }
+      .foto-grid { grid-template-columns: 1fr 1fr; }
+      .foto-card.wide { grid-column: span 2; flex-direction: column; }
+      .foto-card.wide img { width: 100%; height: 200px; }
+    }
+    @media (max-width: 600px) {
+      .voordelen { grid-template-columns: 1fr; }
+      .foto-grid { grid-template-columns: 1fr; }
+      .foto-card.wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📍 Helixkamer: ma–vr 9:45–16:00 &nbsp;·&nbsp; 📧 helix@uu.nl</span>
+    <div><a href="#">Instagram</a></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-circle">
+        <svg viewBox="0 0 30 44" fill="none">
+          <path d="M8 2 Q22 10 8 22 Q22 33 8 42" stroke="#00c2e0" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M22 2 Q8 10 22 22 Q8 33 22 42" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>
+          <line x1="8" y1="12" x2="22" y2="12" stroke="#00c2e0" stroke-width="1.4" opacity=".7"/>
+          <line x1="8" y1="22" x2="22" y2="22" stroke="#00c2e0" stroke-width="1.4" opacity=".7"/>
+          <line x1="8" y1="32" x2="22" y2="32" stroke="#00c2e0" stroke-width="1.4" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="logo-text-wrap">
+        <span class="logo-nwsv">NWSV</span>
+        <span class="logo-helix">Helix</span>
+      </div>
+    </a>
+    <a href="index.html" class="back-nav">← Terug naar de website</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="#">De Vereniging</a> &rsaquo; Kandidaatstelling</p>
+    <h1>Kandidaatstelling bestuur 2026–2027</h1>
+    <p>Informatie voor leden die bestuurslid willen worden bij NWSV Helix</p>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- NORMALE INFO (geloofwaardigheid) -->
+  <div class="info-intro">
+    <h2>Wat is een bestuursjaar?</h2>
+    <p>Als bestuurslid van NWSV Helix zet je je een heel academisch jaar in voor de vereniging en haar leden. Je maakt deel uit van een vijfkoppig team dat samen verantwoordelijk is voor het reilen en zeilen van Helix.</p>
+    <p>Een bestuursjaar is één van de meest waardevolle ervaringen die je als student kunt opdoen. Je ontwikkelt leiderschap, organisatievaardigheden en bouwt een netwerk op voor het leven.</p>
+  </div>
+
+  <div class="voordelen">
+    <div class="voordeel"><div class="ic">🏆</div><h3>Onvergetelijke ervaring</h3><p>Een bestuursjaar staat uitstekend op je CV en laat zien dat je verantwoordelijkheid durft te dragen.</p></div>
+    <div class="voordeel"><div class="ic">🤝</div><h3>Groot netwerk</h3><p>Je leert honderden leden, alumni en bedrijven kennen die je carrière kunnen versterken.</p></div>
+    <div class="voordeel"><div class="ic">🎉</div><h3>Episch jaar</h3><p>Feesten, weekenden, reizen — als bestuur beleef je het allemaal van de beste kant.</p></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       KANDIDATEN SECTIE
+       Hier zit de verborgen boodschap + foto's.
+       Ziet eruit als normale content.
+  ══════════════════════════════════════ -->
+  <div class="kandidaten-sectie">
+    <h2>Aangemelde kandidaten</h2>
+    <p class="sub">Onderstaande kandidaten hebben zich gemeld voor het bestuur van 2026–2027.</p>
+
+    <!-- DE BOODSCHAP -->
+    <div class="boodschap">
+      <span class="label">💌 Persoonlijk bericht — kandidaatstelling</span>
+      <blockquote>"Ik wil aankomend jaar bestuur doen, groetjes Resn"</blockquote>
+      <p class="auteur">— Ingediend via het kandidaatsformulier, april 2026</p>
+    </div>
+
+    <!-- DE FOTO'S als "kandidaat-profielen" -->
+    <div class="foto-grid">
+
+      <!-- photo1 — VERVANG: photo1.jpg → IMG_4115.PNG -->
+      <div class="foto-card">
+        <img src="photo1.jpg" alt="Kandidaat" />
+        <div class="fc-body">
+          <span class="rol">Kandidaat</span>
+          <h3>Resn — Voorzitter?</h3>
+          <p>Enthousiast, aanwezig bij borrels, en duidelijk klaar voor het volgend jaar. 🌀</p>
+        </div>
+      </div>
+
+      <!-- photo4 — VERVANG: photo4.jpg → Scherm_afbeelding_2026-04-13_om_18_48_34.png -->
+      <div class="foto-card">
+        <img src="photo4.jpg" alt="Kandidaat gala" />
+        <div class="fc-body">
+          <span class="rol">Bewijsstuk</span>
+          <h3>Bestuurskleding? Check.</h3>
+          <p>Smoking, roze strikje, klaar voor het gala. Dít is bestuursniveau. 🎀</p>
+        </div>
+      </div>
+
+      <!-- photo3 — VERVANG: photo3.jpg → 55171873725_4044e3955e_o.jpg -->
+      <div class="foto-card">
+        <img src="photo3.jpg" alt="Netwerkborrel" />
+        <div class="fc-body">
+          <span class="rol">Netwerkvaardigheid</span>
+          <h3>Klein Vriendje Chardonnay</h3>
+          <p>Wijnkenner in wording — penningmeester ligt voor de hand. 🍷</p>
+        </div>
+      </div>
+
+      <!-- photo2 — VERVANG: photo2.jpg → IMG_4243.jpeg -->
+      <div class="foto-card">
+        <img src="photo2.jpg" alt="Teamwork" />
+        <div class="fc-body">
+          <span class="rol">Teamwork</span>
+          <h3>Vergaderen in meerdere vormen</h3>
+          <p>Duidelijk aantoonbaar dat samenwerken al vlotjes gaat. 🍻</p>
+        </div>
+      </div>
+
+      <!-- photo5 — VERVANG: photo5.jpg → 55044915485_b814b9f7c5_o.jpg (wide card) -->
+      <div class="foto-card wide">
+        <img src="photo5.jpg" alt="Patriottisch" />
+        <div class="fc-body" style="padding:24px 28px; display:flex; flex-direction:column; justify-content:center;">
+          <span class="rol">Finaal bewijs</span>
+          <h3>🇳🇱 Oranje boven — klaar voor het bestuursjaar</h3>
+          <p style="font-size:.88rem; color:#555; line-height:1.6; margin-top:8px;">Gezichtsverf aan, cape om, Nederlandse vlag in de aanslag. Er is geen twijfel: dit is een Helixiaan die klaar is voor het volgende hoofdstuk. Nou dan weten jullie het. — <strong>Resn</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NORMALE INHOUD ERONDER -->
+  <div class="normaal">
+    <h2>Hoe solliciteer ik officieel?</h2>
+    <p>De officiële kandidaatsperiode voor het volgende bestuur start in het tweede semester. Houd de website en de socials van Helix in de gaten voor de aankondiging.</p>
+    <p>Vragen? Loop langs op de Helixkamer of mail naar <a href="mailto:helix@uu.nl">helix@uu.nl</a>.</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  © 2026 NWSV Helix · Alle rechten voorbehouden
+</footer>
+
+</body>
+</html>

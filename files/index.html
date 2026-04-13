@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welkom! – NWSV Helix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Lato', sans-serif;
+  color: #333;
+  background: #fff;
+  min-height: 100vh;
+}
+a { text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ═══════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════ */
+.topbar {
+  background: #1a3a5c;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.72rem;
+  padding: 5px 0;
+  position: relative;
+  z-index: 200;
+}
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.topbar a { color: rgba(255,255,255,0.65); transition: color .2s; }
+.topbar a:hover { color: #fff; }
+.topbar-right { display: flex; gap: 16px; }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 1px 8px rgba(0,0,0,.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: stretch; justify-content: space-between;
+  height: 70px;
+}
+
+/* ── LOGO ── */
+.logo-wrap {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.logo-circle {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #003d7a 60%, #005fa3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,61,122,0.25);
+}
+.logo-circle svg { width: 30px; height: 44px; }
+.logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+.logo-nwsv {
+  font-family: 'Lato', sans-serif;
+  font-style: italic;
+  font-size: 0.62rem;
+  font-weight: 400;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+.logo-helix {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #003d7a;
+  line-height: 1;
+}
+
+/* ── MAIN NAV ── */
+.main-nav {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.nav-item {
+  position: static; /* mega-menus zijn full-width */
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-trigger {
+  display: flex; align-items: center; gap: 4px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2c2c2c;
+  padding: 0 12px;
+  height: 100%;
+  white-space: nowrap;
+  transition: color .2s, background .2s;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.nav-trigger:hover,
+.nav-item.open > .nav-trigger {
+  color: #003d7a;
+  border-bottom-color: #00c2e0;
+  background: #f5f8fb;
+}
+.nav-trigger .arr { font-size: 0.55rem; opacity: .6; margin-top: 1px; }
+
+/* LEDENPORTAAL knop */
+.nav-trigger.ledenportaal {
+  background: #00c2e0;
+  color: #fff;
+  padding: 0 18px;
+  border-bottom: 3px solid transparent;
+  margin-left: 6px;
+  border-radius: 0;
+}
+.nav-trigger.ledenportaal:hover {
+  background: #00a5c0;
+  color: #fff;
+  border-bottom-color: transparent;
+}
+
+/* ═══════════════════════════════════════
+   DROPDOWN / MEGA-MENU
+═══════════════════════════════════════ */
+.dropdown-panel {
+  display: none;
+  position: fixed;
+  top: 70px; /* hoogte header */
+  left: 0; right: 0;
+  background: #fff;
+  border-top: 3px solid #00c2e0;
+  border-bottom: 1px solid #e0e6ed;
+  box-shadow: 0 12px 32px rgba(0,0,0,.12);
+  z-index: 99;
+}
+.nav-item.open > .dropdown-panel { display: block; }
+
+.dropdown-inner {
+  max-width: 1200px; margin: 0 auto; padding: 28px 24px;
+  display: flex; gap: 0;
+}
+
+/* Links kolom */
+.dd-links {
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 220px; padding-right: 32px;
+  border-right: 1px solid #eee;
+}
+.dd-links a {
+  color: #2c2c2c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background .18s, color .18s, padding-left .18s;
+}
+.dd-links a:hover { background: #eef5ff; color: #003d7a; padding-left: 18px; }
+
+/* Foto kolom */
+.dd-photos {
+  display: flex; gap: 16px; padding-left: 32px; flex: 1; align-items: flex-start;
+}
+.dd-photo-card {
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid #e0e6ed;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  flex: 1; max-width: 260px;
+  transition: transform .2s, box-shadow .2s;
+}
+.dd-photo-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,61,122,.15); }
+.dd-photo-card img {
+  width: 100%; height: 170px; object-fit: cover; object-position: top;
+}
+.dd-photo-card .dd-caption {
+  padding: 10px 12px 12px;
+  background: #f5f8fb;
+}
+.dd-photo-card .dd-caption span {
+  display: block; font-size: 0.67rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #00c2e0; margin-bottom: 3px;
+}
+.dd-photo-card .dd-caption p {
+  font-size: 0.8rem; color: #555; line-height: 1.4;
+}
+
+/* ── Speciale sectie: boodschap link ── */
+.dd-secret-hint {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+.dd-secret-hint a {
+  font-size: 0.78rem !important;
+  color: #999 !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  padding: 4px 8px !important;
+}
+.dd-secret-hint a:hover {
+  color: #003d7a !important;
+  background: transparent !important;
+  padding-left: 8px !important;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: calc(100vh - 97px); /* topbar + header */
+  min-height: 500px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  /*
+    ─────────────────────────────────────────────────────
+    VERVANG DOOR ECHTE BESTUURSFOTO:
+    background-image: url('bestuur.jpg');
+    background-size: cover;
+    background-position: center top;
+    ─────────────────────────────────────────────────────
+  */
+  background: linear-gradient(180deg, #1a2e44 0%, #0d2035 60%, #091525 100%);
+}
+/* Subtiele dock/natuur sfeer via gradient */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(30,80,50,0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(0,61,122,0.3) 0%, transparent 50%);
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: rgba(0,0,0,0.38);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  color: #fff; padding: 0 24px;
+}
+.hero-content h1 {
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 16px rgba(0,0,0,.4);
+  letter-spacing: -0.01em;
+}
+.hero-content p {
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  opacity: 0.9;
+  margin-bottom: 32px;
+  max-width: 680px;
+  line-height: 1.6;
+}
+.hero-cta {
+  display: inline-block;
+  background: #00c2e0;
+  color: #fff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,194,224,0.45);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.hero-cta:hover {
+  background: #00a5c0;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,194,224,.5);
+}
+
+/* ═══════════════════════════════════════
+   CONTENT SECTIES (onder hero)
+═══════════════════════════════════════ */
+.content-section { padding: 52px 0; }
+.content-section.bg-light { background: #f5f8fb; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-title {
+  font-size: 1.5rem; font-weight: 900; color: #003d7a;
+  margin-bottom: 28px; padding-bottom: 12px;
+  border-bottom: 3px solid #00c2e0;
+  display: inline-block;
+}
+
+/* NIEUWS GRID */
+.news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.news-card {
+  background: #fff; border: 1px solid #e0e6ed;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  transition: transform .2s, box-shadow .2s;
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(0,61,122,.12); }
+.nc-img { height: 160px; }
+.nc-body { padding: 18px 20px; }
+.nc-date { font-size: 0.72rem; color: #999; margin-bottom: 6px; }
+.nc-body h3 { font-size: 1rem; font-weight: 700; color: #1c2c3c; margin-bottom: 8px; }
+.nc-body p { font-size: 0.85rem; color: #666; line-height: 1.55; margin-bottom: 10px; }
+.nc-body a { font-size: 0.83rem; font-weight: 700; color: #003d7a; }
+.nc-body a:hover { color: #00c2e0; }
+
+/* AGENDA */
+.agenda-list { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+.ag-row {
+  display: flex; align-items: center; gap: 20px;
+  background: #fff; border: 1px solid #e0e6ed;
+  border-radius: 7px; padding: 14px 20px;
+  box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  transition: transform .18s;
+}
+.ag-row:hover { transform: translateX(5px); }
+.ag-date {
+  min-width: 50px; text-align: center;
+  background: #003d7a; color: #fff;
+  border-radius: 6px; padding: 7px 4px;
+  flex-shrink: 0;
+}
+.ag-date .d { display: block; font-size: 1.3rem; font-weight: 900; line-height: 1; }
+.ag-date .m { display: block; font-size: 0.58rem; font-weight: 700; letter-spacing: .07em; }
+.ag-info { flex: 1; }
+.ag-info strong { display: block; font-size: 0.92rem; }
+.ag-info span { font-size: 0.78rem; color: #888; }
+.ag-tag {
+  font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  padding: 3px 9px; border-radius: 20px;
+  background: #d1f5ea; color: #0e6655; white-space: nowrap;
+}
+
+/* FOOTER */
+.site-footer { background: #0d1e2e; color: rgba(255,255,255,.65); }
+.footer-grid {
+  max-width: 1200px; margin: 0 auto; padding: 44px 24px 32px;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.footer-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.footer-logo-circle {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #003d7a; display: flex; align-items: center; justify-content: center;
+}
+.footer-logo-circle svg { width: 22px; height: 32px; }
+.footer-logo-helix { font-family: 'Dancing Script', cursive; font-size: 1.4rem; font-weight: 700; color: #fff; }
+.footer-col p { font-size: 0.83rem; line-height: 1.65; }
+.footer-col h4 { color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; font-weight: 700; }
+.footer-col ul li { margin-bottom: 7px; }
+.footer-col ul a { color: rgba(255,255,255,.55); font-size: 0.83rem; transition: color .18s; }
+.footer-col ul a:hover { color: #00c2e0; }
+.footer-bottom {
+  text-align: center; padding: 16px 24px;
+  font-size: 0.75rem; color: rgba(255,255,255,.3);
+}
+
+/* ═══════════════════════════════════════
+   GEHEIM PAGINA
+═══════════════════════════════════════ */
+.geheim-page {
+  display: none;
+  min-height: calc(100vh - 97px);
+}
+.geheim-page.visible { display: block; }
+
+.geheim-hero {
+  background: linear-gradient(135deg, #001529, #003d7a);
+  color: #fff; padding: 60px 0 50px; text-align: center;
+}
+.geheim-hero h1 { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 12px; }
+.geheim-hero p { opacity: .75; font-size: 1rem; }
+
+.geheim-body { max-width: 960px; margin: 0 auto; padding: 52px 24px 80px; }
+
+.boodschap-card {
+  background: linear-gradient(135deg, #001f45, #003d7a);
+  border-radius: 14px; padding: 36px 40px;
+  color: #fff; margin-bottom: 48px;
+  border-left: 5px solid #00c2e0;
+}
+.boodschap-card .label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: #00c2e0; margin-bottom: 14px;
+}
+.boodschap-card blockquote {
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  font-weight: 900; color: #fff;
+  font-family: 'Lato', sans-serif;
+  border: none; margin: 0 0 12px;
+  line-height: 1.25;
+}
+.boodschap-card .auteur { opacity: .65; font-size: 0.9rem; }
+
+.foto-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  margin-bottom: 20px;
+}
+.foto-card {
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid #e0e6ed;
+  box-shadow: 0 3px 14px rgba(0,0,0,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.foto-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,61,122,.15); }
+.foto-card img { width: 100%; height: 220px; object-fit: cover; object-position: top; }
+.foto-card.wide { grid-column: span 4; display: flex; align-items: stretch; }
+.foto-card.wide img { width: 40%; height: 240px; flex-shrink: 0; }
+.foto-caption { padding: 14px 16px; background: #f5f8fb; }
+.foto-card.wide .foto-caption { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 24px; }
+.foto-caption .rol {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: #00c2e0; display: block; margin-bottom: 5px;
+}
+.foto-caption h3 { font-size: 0.92rem; margin-bottom: 5px; }
+.foto-caption p { font-size: 0.8rem; color: #666; margin: 0; line-height: 1.45; }
+
+.back-btn {
+  display: inline-block; margin-top: 32px;
+  background: #003d7a; color: #fff;
+  padding: 10px 24px; border-radius: 25px;
+  font-size: 0.85rem; font-weight: 700;
+  transition: background .2s;
+}
+.back-btn:hover { background: #005fa3; color: #fff; }
+
+/* ═══════════════════════════════════════
+   HAMBURGER (MOBIEL)
+═══════════════════════════════════════ */
+.hamburger {
+  display: none; background: none; border: none;
+  cursor: pointer; flex-direction: column; gap: 5px; padding: 8px;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: #333; border-radius: 2px; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 960px) {
+  .news-grid { grid-template-columns: 1fr 1fr; }
+  .foto-grid { grid-template-columns: 1fr 1fr; }
+  .foto-card.wide { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .main-nav { display: none; }
+  .hamburger { display: flex; }
+  .news-grid { grid-template-columns: 1fr; }
+  .foto-grid { grid-template-columns: 1fr 1fr; }
+  .foto-card.wide { grid-column: span 2; flex-direction: column; }
+  .foto-card.wide img { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .dropdown-inner { flex-direction: column; }
+  .dd-links { border-right: none; border-bottom: 1px solid #eee; padding-right: 0; padding-bottom: 16px; margin-bottom: 16px; }
+  .dd-photos { padding-left: 0; flex-wrap: wrap; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!-- ║            TOPBAR                  ║ -->
+<!-- ╚═══════════════════════════════════╝ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📍 Helixkamer: ma–vr 9:45–16:00 &nbsp;·&nbsp; 📧 helix@uu.nl</span>
+    <div class="topbar-right">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!-- ║             HEADER                 ║ -->
+<!-- ╚═══════════════════════════════════╝ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+
+    <!-- LOGO -->
+    <a href="#" onclick="showHome(); return false;" class="logo-wrap" style="text-decoration:none">
+      <div class="logo-circle">
+        <svg viewBox="0 0 30 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 2 Q22 10 8 22 Q22 33 8 42" stroke="#00c2e0" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M22 2 Q8 10 22 22 Q8 33 22 42" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
+          <line x1="8" y1="12" x2="22" y2="12" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+          <line x1="8" y1="22" x2="22" y2="22" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+          <line x1="8" y1="32" x2="22" y2="32" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="logo-text-wrap">
+        <span class="logo-nwsv">NWSV</span>
+        <span class="logo-helix">Helix</span>
+      </div>
+    </a>
+
+    <!-- NAV -->
+    <nav class="main-nav" id="main-nav">
+
+      <!-- DE VERENIGING ▾ — foto: photo2 (groep) + photo5 (oranje) -->
+      <div class="nav-item" id="ni-vereniging">
+        <button class="nav-trigger" onclick="toggleDD('ni-vereniging')">
+          DE VERENIGING <span class="arr">▾</span>
+        </button>
+        <div class="dropdown-panel">
+          <div class="dropdown-inner">
+            <div class="dd-links">
+              <a href="#" onclick="closeAll(); return false;">Over Helix</a>
+              <a href="#" onclick="closeAll(); return false;">Bestuur</a>
+              <a href="#" onclick="closeAll(); return false;">Commissies</a>
+              <a href="#" onclick="closeAll(); return false;">Disputen &amp; gezelschappen</a>
+              <a href="#" onclick="closeAll(); return false;">Oud-besturen</a>
+              <a href="#" onclick="closeAll(); return false;">Ereleden</a>
+              <!-- ── EASTER EGG INGANG ──
+                   Subtiele link, ziet eruit als een normale menuoptie -->
+              <div class="dd-secret-hint">
+                <a href="solliciteren.html">Kandidaatstelling volgend bestuur</a>
+              </div>
+            </div>
+            <div class="dd-photos">
+              <!-- FOTO: photo2 — VERVANG: photo2.jpg → IMG_4243.jpeg -->
+              <div class="dd-photo-card">
+                <img src="photo2.jpg" alt="Het bestuur" />
+                <div class="dd-caption">
+                  <span>Het bestuur</span>
+                  <p>Samen staan zij klaar voor een onvergetelijk Helixjaar.</p>
+                </div>
+              </div>
+              <!-- FOTO: photo5 — VERVANG: photo5.jpg → 55044915485_b814b9f7c5_o.jpg -->
+              <div class="dd-photo-card">
+                <img src="photo5.jpg" alt="Helix spirit" />
+                <div class="dd-caption">
+                  <span>Helix-spirit</span>
+                  <p>🇳🇱 Oranje boven — echte Helixianen zijn altijd klaar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONDERWIJS ▾ — geen foto -->
+      <div class="nav-item" id="ni-onderwijs">
+        <button class="nav-trigger" onclick="toggleDD('ni-onderwijs')">
+          ONDERWIJS <span class="arr">▾</span>
+        </button>
+        <div class="dropdown-panel">
+          <div class="dropdown-inner">
+            <div class="dd-links">
+              <a href="#">Bachelor NW&amp;I</a>
+              <a href="#">Master Innovation Sciences</a>
+              <a href="#">Master SBI</a>
+              <a href="#">Boekverkoop</a>
+              <a href="#">Studie Actief Certificaat (SAC)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARRIÈRE ▾ — foto: photo3 (wine guy, networking vibe) -->
+      <div class="nav-item" id="ni-carriere">
+        <button class="nav-trigger" onclick="toggleDD('ni-carriere')">
+          CARRIÈRE <span class="arr">▾</span>
+        </button>
+        <div class="dropdown-panel">
+          <div class="dropdown-inner">
+            <div class="dd-links">
+              <a href="#">Bedrijvenmarkt</a>
+              <a href="#">Innovation Career Day</a>
+              <a href="#">Bedrijfsbezoeken</a>
+              <a href="#">Partners</a>
+              <a href="#">Vacatures</a>
+            </div>
+            <div class="dd-photos">
+              <!-- FOTO: photo3 — VERVANG: photo3.jpg → 55171873725_4044e3955e_o.jpg -->
+              <div class="dd-photo-card">
+                <img src="photo3.jpg" alt="Netwerken" />
+                <div class="dd-caption">
+                  <span>Netwerken</span>
+                  <p>Helix opent deuren. Klein Vriendje optioneel. 🍷</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTRODUCTIE ▾ — foto: photo1 (blonde kerel, uitnodigende sfeer) -->
+      <div class="nav-item" id="ni-intro">
+        <button class="nav-trigger" onclick="toggleDD('ni-intro')">
+          INTRODUCTIE <span class="arr">▾</span>
+        </button>
+        <div class="dropdown-panel">
+          <div class="dropdown-inner">
+            <div class="dd-links">
+              <a href="#">Introductieweek</a>
+              <a href="#">Lid worden</a>
+              <a href="#">Eerstejaarsactiviteiten</a>
+              <a href="#">FAQ</a>
+            </div>
+            <div class="dd-photos">
+              <!-- FOTO: photo1 — VERVANG: photo1.jpg → IMG_4115.PNG -->
+              <div class="dd-photo-card">
+                <img src="photo1.jpg" alt="Welkom bij Helix" />
+                <div class="dd-caption">
+                  <span>Welkom!</span>
+                  <p>Zo blij als dit word jij van Helix. Gegarandeerd.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONATEURS — geen dropdown -->
+      <div class="nav-item">
+        <button class="nav-trigger">DONATEURS</button>
+      </div>
+
+      <!-- HULP ▾ — foto: photo4 (smoking, gala-vibe — "we helpen je op weg") -->
+      <div class="nav-item" id="ni-hulp">
+        <button class="nav-trigger" onclick="toggleDD('ni-hulp')">
+          HULP <span class="arr">▾</span>
+        </button>
+        <div class="dropdown-panel">
+          <div class="dropdown-inner">
+            <div class="dd-links">
+              <a href="#">Veelgestelde vragen</a>
+              <a href="#">Technische hulp</a>
+              <a href="#">Contact opnemen</a>
+            </div>
+            <div class="dd-photos">
+              <!-- FOTO: photo4 — VERVANG: photo4.jpg → Scherm_afbeelding_2026-04-13_om_18_48_34.png -->
+              <div class="dd-photo-card">
+                <img src="photo4.jpg" alt="Helix helpt" />
+                <div class="dd-caption">
+                  <span>Helix helpt</span>
+                  <p>Wij staan voor je klaar. Strikje en al. 🎀</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="nav-item">
+        <button class="nav-trigger">CONTACT</button>
+      </div>
+
+      <!-- LEDENPORTAAL -->
+      <div class="nav-item">
+        <button class="nav-trigger ledenportaal">LEDENPORTAAL <span class="arr">▾</span></button>
+      </div>
+
+    </nav>
+
+    <button class="hamburger" id="hamburger" onclick="document.getElementById('main-nav').style.display = document.getElementById('main-nav').style.display === 'flex' ? 'none' : 'flex'">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!-- ║         HOOFDPAGINA               ║ -->
+<!-- ╚═══════════════════════════════════╝ -->
+<div id="main-site">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Welkom!</h1>
+      <p>De studievereniging van innovatiemanagement en -wetenschap<br />aan de Universiteit Utrecht</p>
+      <a href="#" class="hero-cta">GA NAAR HET LEDENPORTAAL!</a>
+    </div>
+  </section>
+
+  <!-- NIEUWS -->
+  <section class="content-section">
+    <div class="wrap">
+      <h2 class="section-title">Laatste nieuws</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="nc-img" style="background:linear-gradient(135deg,#003d7a,#00c2e0)"></div>
+          <div class="nc-body">
+            <p class="nc-date">13 april 2026</p>
+            <h3>Ve Lustrum — thema onthuld!</h3>
+            <p>Het langverwachte lustrum nadert. Bereid je voor op een episch jaar voor NWSV Helix.</p>
+            <a href="#">Lees meer →</a>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="nc-img" style="background:linear-gradient(135deg,#145a32,#27ae60)"></div>
+          <div class="nc-body">
+            <p class="nc-date">8 april 2026</p>
+            <h3>Helixweekend 2026 — inschrijving open!</h3>
+            <p>Schrijf je snel in voor het jaarlijkse Helixweekend. De plekken zijn beperkt!</p>
+            <a href="#">Lees meer →</a>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="nc-img" style="background:linear-gradient(135deg,#4a235a,#7d3c98)"></div>
+          <div class="nc-body">
+            <p class="nc-date">1 april 2026</p>
+            <h3>Innovation Career Day — partners bekend</h3>
+            <p>Meer dan 25 bedrijven nemen deel aan de jaarlijkse carrièrebeurs van Helix.</p>
+            <a href="#">Lees meer →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="content-section bg-light">
+    <div class="wrap">
+      <h2 class="section-title">Agenda</h2>
+      <div class="agenda-list">
+        <div class="ag-row">
+          <div class="ag-date"><span class="d">18</span><span class="m">APR</span></div>
+          <div class="ag-info"><strong>Maandelijkse borrel</strong><span>Helixkamer · 17:30</span></div>
+          <span class="ag-tag">Sociaal</span>
+        </div>
+        <div class="ag-row">
+          <div class="ag-date"><span class="d">24</span><span class="m">APR</span></div>
+          <div class="ag-info"><strong>Symposium Duurzame Innovatie</strong><span>Academiegebouw · 13:00</span></div>
+          <span class="ag-tag" style="background:#d6eaf8;color:#154360">Studie</span>
+        </div>
+        <div class="ag-row">
+          <div class="ag-date"><span class="d">09</span><span class="m">MEI</span></div>
+          <div class="ag-info"><strong>Helixweekend 2026</strong><span>Landgoed De Berckt · Vr 16:00</span></div>
+          <span class="ag-tag">Sociaal</span>
+        </div>
+        <div class="ag-row">
+          <div class="ag-date"><span class="d">22</span><span class="m">MEI</span></div>
+          <div class="ag-info"><strong>Innovation Career Day</strong><span>Universiteitsbibliotheek · 10:00</span></div>
+          <span class="ag-tag" style="background:#fef9e7;color:#7d6608">Carrière</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo-wrap">
+          <div class="footer-logo-circle">
+            <svg viewBox="0 0 30 44" fill="none">
+              <path d="M8 2 Q22 10 8 22 Q22 33 8 42" stroke="#00c2e0" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <path d="M22 2 Q8 10 22 22 Q8 33 22 42" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
+              <line x1="8" y1="12" x2="22" y2="12" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+              <line x1="8" y1="22" x2="22" y2="22" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+              <line x1="8" y1="32" x2="22" y2="32" stroke="#00c2e0" stroke-width="1.4" opacity="0.7"/>
+            </svg>
+          </div>
+          <span class="footer-logo-helix">Helix</span>
+        </div>
+        <p>De studievereniging van NW&amp;I, Innovation Sciences en SBI aan de Universiteit Utrecht. Opgericht in 1991.</p>
+      </div>
+      <div class="footer-col">
+        <h4>De Vereniging</h4>
+        <ul>
+          <li><a href="#">Over Helix</a></li>
+          <li><a href="#">Bestuur</a></li>
+          <li><a href="#">Commissies</a></li>
+          <li><a href="#">Disputen</a></li>
+          <li><a href="#">Oud-besturen</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Meer</h4>
+        <ul>
+          <li><a href="#">Onderwijs</a></li>
+          <li><a href="#">Carrière</a></li>
+          <li><a href="#">Introductie</a></li>
+          <li><a href="#">Donateurs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Volg ons</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+        <p style="margin-top:14px">📧 helix@uu.nl</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 NWSV Helix · Alle rechten voorbehouden
+    </div>
+  </footer>
+
+</div><!-- /#main-site -->
+
+<script>
+/* ── Dropdown toggle ── */
+function toggleDD(id) {
+  const item = document.getElementById(id);
+  const wasOpen = item.classList.contains('open');
+  closeAll();
+  if (!wasOpen) item.classList.add('open');
+}
+
+function closeAll() {
+  document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+}
+
+function showHome() { closeAll(); }
+
+// Klik buiten dropdown sluit hem
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) closeAll();
+});
+
+// Topbar wegscrollen
+window.addEventListener('scroll', () => {
+  const tb = document.querySelector('.topbar');
+  const hdr = document.getElementById('site-header');
+  if (window.scrollY > 36) {
+    tb.style.display = 'none';
+    hdr.style.top = '0';
+    hdr.style.position = 'fixed';
+    hdr.style.left = '0'; hdr.style.right = '0';
+    document.getElementById('main-site').style.paddingTop = '70px';
+    // Zet dropdown-panel top goed
+    document.querySelectorAll('.dropdown-panel').forEach(p => p.style.top = '70px');
+  } else {
+    tb.style.display = '';
+    hdr.style.position = 'sticky';
+    hdr.style.top = '0';
+    document.getElementById('main-site').style.paddingTop = '0';
+    document.querySelectorAll('.dropdown-panel').forEach(p => p.style.top = '70px');
+  }
+});
+</script>
+</body>
+</html>
